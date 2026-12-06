@@ -21,12 +21,12 @@
     "md-editor-v3": "^6.5.5",
     "pinia": "^2.3.0",
     "vue": "^3.5.0",
-    "vue-i18n": "^11.4.16",
+    "vue-i18n": "^11.4.26",
     "vue-router": "^4.5.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@intlify/message-compiler": "^11.4.16",
+    "@intlify/message-compiler": "^11.4.26",
     "@typescript-eslint/typescript-estree": "^8.72.0",
     "@vitejs/plugin-vue": "^5.2.0",
     "@vitest/coverage-v8": "^4.1.10",
