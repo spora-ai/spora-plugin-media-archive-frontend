@@ -43,6 +43,10 @@ const emit = defineEmits<{
 
 const { open, root, toggle, close } = useDropdownMenu()
 
+function setRoot(element: unknown): void {
+    root.value = element as HTMLElement | null
+}
+
 const currentLabel = computed(() => {
     const found = props.options.find((option) => option.value === props.modelValue)
     return found?.label ?? props.options[0]?.label ?? ''
@@ -57,7 +61,7 @@ function choose(value: string): void {
 </script>
 
 <template>
-    <div ref="root" class="relative">
+    <div :ref="setRoot" class="relative">
         <button
             type="button"
             class="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-background pl-2.5 pr-2 text-xs font-medium transition-colors hover:bg-muted/50"

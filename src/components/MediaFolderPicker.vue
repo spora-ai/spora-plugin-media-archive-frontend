@@ -59,6 +59,10 @@ const emit = defineEmits<{
 const { t } = useI18n()
 const { open, root, toggle, close } = useDropdownMenu()
 
+function setRoot(element: unknown): void {
+    root.value = element as HTMLElement | null
+}
+
 /**
  * The tree, flattened so the markup can indent it without recursing.
  */
@@ -107,7 +111,7 @@ function choose(value: string | null): void {
 </script>
 
 <template>
-    <div ref="root" class="relative">
+    <div :ref="setRoot" class="relative">
         <button
             type="button"
             class="flex w-full items-center justify-between gap-2 rounded-lg border border-border bg-background px-2.5 py-1.5 text-left text-sm text-foreground transition-colors hover:bg-muted/50 disabled:cursor-not-allowed disabled:opacity-50"

@@ -52,6 +52,10 @@ const emit = defineEmits<{
 const { t } = useI18n()
 const { open, root, toggle, close } = useDropdownMenu()
 
+function setRoot(element: unknown): void {
+    root.value = element as HTMLElement | null
+}
+
 /**
  * The label of a principal: "My Media" for the user-principal, the
  * group's name for a group-principal.
@@ -94,7 +98,7 @@ function choose(scope: number | null): void {
 </script>
 
 <template>
-    <div ref="root" class="relative">
+    <div :ref="setRoot" class="relative">
         <button
             type="button"
             class="inline-flex items-center gap-2 rounded-lg border border-border bg-background text-left transition-colors hover:bg-muted/50"
